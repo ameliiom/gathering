@@ -28,7 +28,7 @@ fn pending() -> std::sync::MutexGuard<'static, Vec<Pending>> {
 /// The player's reach, when the comfort is earned and on.
 fn reach(host: &dyn Host, p: PlayerRef) -> Option<i32> {
     let r = crate::server::comforts(host, p).ranch;
-    (r > 0 && crate::enabled(host, crate::setting::RANCH)).then_some(r)
+    (r > 0).then_some(r)
 }
 
 fn int(data: &Compound, key: &str) -> i32 {

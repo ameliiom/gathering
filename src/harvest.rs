@@ -11,14 +11,6 @@ use mod_api::{
     GameRuleValue, Hand, Host, HostBlockStates, ItemStack, LevelRef, PlayerRef, ServerHost,
 };
 
-/// The on/off setting for one plant family, enabled by default (label `gathering.config.<plant>`).
-pub fn setting(plant: Plant) -> crate::kit::setting::Toggle {
-    crate::kit::setting::Toggle::on(plant.key())
-}
-
-fn plant_enabled(host: &dyn Host, plant: Plant) -> bool {
-    setting(plant).read(host, core::MOD_ID)
-}
 
 struct CropTarget {
     pos: [i32; 3],
@@ -72,17 +64,16 @@ fn target(host: &dyn Host, player: PlayerRef, level: LevelRef, click: &BlockClic
     if holds(host, main, "minecraft:bone_meal") || holds(host, off, "minecraft:bone_meal") {
         return None;
     }
-    // Sneaking with something in either hand keeps the game's own use (placing, for example).
-    let sneaking = player.entity().is_shift_key_down(host) == Some(true);
-    if sneaking && (main.is_some() || off.is_some()) {
+    // Sneak is the one rule of every mod: the game's own way, just this once (no harvest).
+    if crate::kit::sneak::held(host, player.entity()) {
         return None;
     }
 
     let world = World { host, level };
     let clicked = world.state(hit)?;
     let clicked_name = clicked.block().id(host);
-    let plant = Plant::from_block(&clicked_name)?;
-    if !plant_enabled(host, plant) {
+    Plant::from_block(&clicked_name)?;
+    if !crate::setting::HARVEST.read(host, core::MOD_ID) {
         return None;
     }
 

@@ -45,55 +45,6 @@ impl Plant {
         Self::Wheat,
     ];
 
-    pub const fn key(self) -> &'static str {
-        match self {
-            Self::Bamboo => "bamboo",
-            Self::Beetroot => "beetroot",
-            Self::Cactus => "cactus",
-            Self::Carrots => "carrots",
-            Self::Cocoa => "cocoa",
-            Self::Kelp => "kelp",
-            Self::Melon => "melon",
-            Self::NetherWart => "nether_wart",
-            Self::PitcherCrop => "pitcher_crop",
-            Self::Potatoes => "potatoes",
-            Self::Pumpkin => "pumpkin",
-            Self::SugarCane => "sugar_cane",
-            Self::Torchflower => "torchflower",
-            Self::TwistingVines => "twisting_vines",
-            Self::WeepingVines => "weeping_vines",
-            Self::Wheat => "wheat",
-        }
-    }
-
-    // The English label; the game shows it from assets/gathering/lang/en_us.json.
-    #[cfg_attr(not(test), allow(dead_code))]
-    pub const fn label(self) -> &'static str {
-        match self {
-            Self::Bamboo => "Bamboo",
-            Self::Beetroot => "Beetroot",
-            Self::Cactus => "Cactus",
-            Self::Carrots => "Carrots",
-            Self::Cocoa => "Cocoa",
-            Self::Kelp => "Kelp",
-            Self::Melon => "Melon",
-            Self::NetherWart => "Nether wart",
-            Self::PitcherCrop => "Pitcher crop",
-            Self::Potatoes => "Potatoes",
-            Self::Pumpkin => "Pumpkin",
-            Self::SugarCane => "Sugar cane",
-            Self::Torchflower => "Torchflower",
-            Self::TwistingVines => "Twisting vines",
-            Self::WeepingVines => "Weeping vines",
-            Self::Wheat => "Wheat",
-        }
-    }
-
-    /// The translation key of the plant's setting label (`assets/gathering/lang/`).
-    pub fn label_key(self) -> String {
-        format!("{MOD_ID}.config.{}", self.key())
-    }
-
     pub fn from_block(block: &str) -> Option<Self> {
         match block {
             "minecraft:bamboo" => Some(Self::Bamboo),
@@ -402,25 +353,12 @@ mod tests {
     }
 
     #[test]
-    fn plant_settings_are_alphabetical_and_cover_only_mod_targets() {
-        assert_eq!(Plant::ALL.map(Plant::label), [
-            "Bamboo", "Beetroot", "Cactus", "Carrots", "Cocoa", "Kelp", "Melon",
-            "Nether wart", "Pitcher crop", "Potatoes", "Pumpkin", "Sugar cane",
-            "Torchflower", "Twisting vines", "Weeping vines", "Wheat",
-        ]);
+    fn plant_families_cover_only_mod_targets() {
+        assert_eq!(Plant::ALL.len(), 16);
         assert_eq!(Plant::from_block("minecraft:kelp_plant"), Some(Plant::Kelp));
         assert_eq!(Plant::from_block("minecraft:weeping_vines_plant"), Some(Plant::WeepingVines));
         for ordinary in ["minecraft:sweet_berry_bush", "minecraft:cave_vines", "minecraft:cave_vines_plant"] {
             assert_eq!(Plant::from_block(ordinary), None);
-        }
-    }
-
-    #[test]
-    fn every_plant_setting_has_an_english_label() {
-        let lang = include_str!("../assets/gathering/lang/en_us.json");
-        for plant in Plant::ALL {
-            let entry = format!("\"{}\": \"{}\"", plant.label_key(), plant.label());
-            assert!(lang.contains(&entry), "missing {entry}");
         }
     }
 }

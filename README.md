@@ -3,7 +3,7 @@
 For [Horizon](https://playhorizon.dev) (Minecraft: Java Edition 26.3 in Rust). The chores of gathering become comforts you earn: break one ore and its whole vein comes out, break one log of a tree and the tree comes down, right-click a ripe crop and it is harvested and replanted. Your own tools, the game's own breaking (Fortune, Silk Touch, wear, hunger all as usual). English and Arabic.
 
 ## How it plays
-- **Harvest**: right-click a ripe crop: harvested and replanted from its own drops. Wheat, carrots, potatoes, beetroot, nether wart, cocoa, torchflower, pitcher; sugar cane, cactus, bamboo, kelp and the nether vines keep their base; pumpkin and melon keep their stem. Each plant can be turned off in the settings.
+- **Harvest**: right-click a ripe crop: harvested and replanted from its own drops. Wheat, carrots, potatoes, beetroot, nether wart, cocoa, torchflower, pitcher; sugar cane, cactus, bamboo, kelp and the nether vines keep their base; pumpkin and melon keep their stem. The setting **Right-click harvest** turns it off.
 - **Veins**: break an ore with a tool that gets its drops, and the touching ores of that kind (stone and deepslate together) come too.
 - **Trees**: break a log with an axe and the tree comes down from the top. Only trees: logs touching natural leaves. Your house's logs break one at a time.
 - **An outline** shows what will come with the block you aim at, in the game's own outline. Buried ores stay hidden.
@@ -23,7 +23,7 @@ With [Skills](https://github.com/ameliiom/skills) 0.2 or later, the comforts are
 - **Ranch** I/II/III (Farming, after Herder): feeding an animal feeds the adults of its kind within 3, 5, 7 blocks (one food each); shears shear the sheep around too, stopping before the shears break.
 - **Auto-Fishing**: when a fish bites, the catch goes into your inventory and the bobber comes back; the rod takes its one use.
 
-Without Skills, the server setting **All comforts without Skills** opens them all. Each of the last five can be turned off in the mod's settings.
+Click a bought skill in the Skills screen to switch it off (and again to switch it on); Skills' setting **All comforts without levelling** opens every comfort at once.
 
 ## Install
 Needs [Kit](https://github.com/ameliiom/kit) 0.1 or later, the shared code of these mods, installed the same way (`kit.hmod`, `mod.kit:true`).

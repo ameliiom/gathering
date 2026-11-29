@@ -61,7 +61,7 @@ pub fn bite(host: &mut dyn ServerHost, event: &PlayerFishEvent<'_>) -> bool {
     }
     let read: &dyn Host = host;
     let Some(p) = host.players().server_players().into_iter().find(|p| p.uuid() == event.player) else { return false };
-    if !crate::server::comforts(read, p).fishing || !crate::enabled(read, crate::setting::FISHING) {
+    if !crate::server::comforts(read, p).fishing {
         return false;
     }
     let Some((hand, left)) = rod_hand(host, p) else { return false };

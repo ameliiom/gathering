@@ -79,10 +79,11 @@ pub fn broke(host: &mut dyn ServerHost, pos: Pos, state: BlockState) {
         return;
     }
     let Some(p) = host.players().acting_player() else { return };
-    let crouching = p.entity().is_crouching(&*host) == Some(true);
+    // Sneak (the key, as every mod reads it): the game's own way, just this once.
+    let crouching = kit::sneak::held(&*host, p.entity());
     let c = comforts(&*host, p);
     // Auto-smelt: chosen now for this break and the vein it starts; sneaking mines as usual.
-    let smelt = c.smelt && !crouching && crate::enabled(&*host, crate::setting::SMELT);
+    let smelt = c.smelt && !crouching;
     crate::smelt::choose(host, p.uuid(), smelt);
     if crouching {
         return;
@@ -210,6 +211,11 @@ fn told<R>(f: impl FnOnce(&mut BTreeMap<u128, (usize, usize)>) -> R) -> R {
 fn tell(host: &mut dyn ServerHost) {
     let Some(token) = payloads::CAPS.get() else { return };
     for p in host.players().server_players() {
+        // A tick where the player's tags can't be read is not "no comforts": telling 0 then made
+        // the outline flicker off every few seconds (measured). Wait for a read.
+        if p.entity().tags(&*host).is_none() {
+            continue;
+        }
         let c = comforts(&*host, p);
         let now = (c.vein, c.timber);
         if told(|t| t.get(&p.uuid()) == Some(&now)) {
@@ -244,8 +250,6 @@ mod tests {
         for tag in quoted("tag") {
             assert!(en.contains(&format!("skills.perk.{tag}")), "no perk line for {tag}");
         }
-        for key in crate::setting::COMFORTS {
-            assert!(en.contains(&key.spec(crate::MOD_ID).label), "no line for the setting {}", key.key);
-        }
+        assert!(en.contains(&crate::setting::HARVEST.spec(crate::MOD_ID).label), "no line for the one setting");
     }
 }

@@ -63,7 +63,7 @@ pub fn on_server(host: &mut dyn ServerHost, click: &BlockClick<'_>) {
         return;
     }
     let reach = crate::server::comforts(read, p).plant;
-    if reach == 0 || !crate::enabled(read, crate::setting::PLANTING) {
+    if reach == 0 {
         return;
     }
     let Some(level) = p.level(read) else { return };

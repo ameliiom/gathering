@@ -89,9 +89,6 @@ enum Outcome {
 
 /// Whether a player with the comfort, its setting on, is near `at` in `level`.
 fn earned_near(host: &mut dyn ServerHost, level: LevelRef, at: [f64; 3]) -> bool {
-    if !crate::enabled(&*host, crate::setting::SAPLINGS) {
-        return false;
-    }
     let players = host.players().server_players();
     let read: &dyn Host = host;
     players.into_iter().any(|p| {

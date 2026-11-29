@@ -42,7 +42,7 @@ fn aimed(host: &dyn ClientHost) -> Vec<Pos> {
     let Some(CrosshairTarget::Block { pos, state, .. }) = host.crosshair_target() else { return Vec::new() };
     let pos = [pos.x, pos.y, pos.z];
     let Some(p) = host.local_player() else { return Vec::new() };
-    if p.entity().is_crouching(read) == Some(true) {
+    if crate::kit::sneak::held(read, p.entity()) {
         return Vec::new();
     }
     let Some(level) = p.level(read) else { return Vec::new() };

@@ -44,22 +44,12 @@ pub(crate) const MOD_ID: &str = "gathering";
 /// `gathering:harvested`: every crop a right-click harvests (the tree's experience).
 pub(crate) const HARVESTED: &str = "harvested";
 
-/// Settings (Options > Mods > Gathering): every comfort without Skills (`kit::comforts::ALL`),
-/// one on/off per comfort of batch 2 and one per plant (`harvest::setting`).
+/// Settings (Options > Mods > Gathering): one row, the right-click harvest that is everyone's
+/// from the start. The comforts are Skills' nodes: Skills switches a bought one off (a click on
+/// it) and opens them all (its setting All comforts).
 pub(crate) mod setting {
     use crate::kit::setting::Toggle;
-    /// One on/off for each comfort of batch 2, on by default (it still has to be earned).
-    pub const SMELT: Toggle = Toggle::on("smelt");
-    pub const RANCH: Toggle = Toggle::on("ranch");
-    pub const PLANTING: Toggle = Toggle::on("planting");
-    pub const FISHING: Toggle = Toggle::on("fishing");
-    pub const SAPLINGS: Toggle = Toggle::on("saplings");
-    pub const COMFORTS: [Toggle; 5] = [SMELT, RANCH, PLANTING, FISHING, SAPLINGS];
-}
-
-/// Whether a comfort's setting is on (it is unless turned off).
-pub(crate) fn enabled(host: &dyn mod_api::Host, key: kit::setting::Toggle) -> bool {
-    key.read(host, MOD_ID)
+    pub const HARVEST: Toggle = Toggle::on("harvest");
 }
 
 fn on_caps(caps: payloads::Caps, _: &mut dyn IPayloadContext) -> Result<(), String> {
@@ -73,10 +63,7 @@ pub struct Mod;
 #[mod_api::horizon_mod]
 impl Hooks for Mod {
     fn register(&self, r: &mut dyn Registrar, _cx: &RegistrationContext) {
-        let specs = std::iter::once(kit::comforts::ALL)
-            .chain(setting::COMFORTS)
-            .chain(crops::Plant::ALL.into_iter().map(harvest::setting))
-            .map(|t| t.spec(MOD_ID));
+        let specs = [setting::HARVEST.spec(MOD_ID)];
         if let Err(e) = r.register_custom_stat(HARVESTED) {
             eprintln!("[gathering] declaring statistic {HARVESTED}: {e}");
         }
