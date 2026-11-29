@@ -21,7 +21,9 @@ mod kit;
 use ::kit;
 mod client;
 pub mod crops;
+mod compost;
 mod fishing;
+mod fruit;
 mod harvest;
 mod payloads;
 pub mod perks;
@@ -94,7 +96,7 @@ impl Hooks for Mod {
         let click = *event.click;
         let handled = match host {
             HostSide::Server(host) => {
-                let harvested = harvest::on_server(host, &click);
+                let harvested = harvest::on_server(host, &click) || compost::on_server(host, &click);
                 if !harvested {
                     // Seeds on farmland: the game plants the one clicked, the comfort the rest.
                     planting::on_server(host, &click);

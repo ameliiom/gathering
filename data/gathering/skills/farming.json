@@ -181,6 +181,24 @@
           "tag": "gathering.saplings"
         }
       ]
+    },
+    {
+      "id": "compost",
+      "title": "gathering.node.compost",
+      "icon": "minecraft:rotten_flesh",
+      "at": [
+        2,
+        3
+      ],
+      "cost": 2,
+      "needs": [
+        "harvest_2"
+      ],
+      "perks": [
+        {
+          "tag": "gathering.compost"
+        }
+      ]
     }
   ]
 }

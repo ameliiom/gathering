@@ -145,6 +145,24 @@
           "tag": "gathering.bag"
         }
       ]
+    },
+    {
+      "id": "fruit",
+      "title": "gathering.node.fruit",
+      "icon": "minecraft:apple",
+      "at": [
+        2,
+        6
+      ],
+      "cost": 2,
+      "needs": [
+        "leaves"
+      ],
+      "perks": [
+        {
+          "tag": "gathering.fruit"
+        }
+      ]
     }
   ]
 }

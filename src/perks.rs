@@ -24,6 +24,10 @@ pub const PLANT_FIELD: &str = "gathering.plant.field";
 pub const FISHING: &str = "gathering.fishing";
 /// Sapling items lying on grass or dirt plant themselves.
 pub const SAPLINGS: &str = "gathering.saplings";
+/// Rotten flesh grows a crop or a sapling a little.
+pub const COMPOST: &str = "gathering.compost";
+/// Oaks near the player now and then drop an apple.
+pub const FRUIT: &str = "gathering.fruit";
 /// The most each may reach, and what `all_comforts` gives.
 pub const VEIN_MAX: usize = 64;
 pub const TIMBER_MAX: usize = 256;
@@ -54,6 +58,8 @@ pub struct Comforts {
     pub plant: i32,
     pub fishing: bool,
     pub saplings: bool,
+    pub compost: bool,
+    pub fruit: bool,
 }
 
 impl Comforts {
@@ -70,6 +76,8 @@ impl Comforts {
                 plant: FIELD_REACH,
                 fishing: true,
                 saplings: true,
+                compost: true,
+                fruit: true,
             };
         }
         let has = |tag: &str| crate::kit::comforts::has(tags, tag);
@@ -86,6 +94,8 @@ impl Comforts {
             plant,
             fishing: has(FISHING),
             saplings: has(SAPLINGS),
+            compost: has(COMPOST),
+            fruit: has(FRUIT),
         }
     }
 }
@@ -137,7 +147,7 @@ mod tests {
         let given = crate::kit::comforts::tree_tags(&text);
         for tag in &given {
             let counted = crate::kit::comforts::is_level(tag, &[VEIN, TIMBER, HARVEST, RANCH, PLANT]);
-            let flag = [LEAVES, BAG, SMELT, PLANT_FIELD, FISHING, SAPLINGS].contains(&tag.as_str());
+            let flag = [LEAVES, BAG, SMELT, PLANT_FIELD, FISHING, SAPLINGS, COMPOST, FRUIT].contains(&tag.as_str());
             assert!(counted || flag, "the tree gives {tag}, which Gathering never reads");
         }
         assert_eq!(Comforts::of(&given, false), Comforts::of(&[], true), "some comfort has no node, or its node stops short");

@@ -7,7 +7,7 @@ For [Horizon](https://playhorizon.dev) (Minecraft: Java Edition 26.3 in Rust). T
 - **Veins**: break an ore with a tool that gets its drops, and the touching ores of that kind (stone and deepslate together) come too.
 - **Trees**: break a log with an axe and the tree comes down from the top. Only trees: logs touching natural leaves. Your house's logs break one at a time.
 - **An outline** shows what will come with the block you aim at, in the game's own outline. Buried ores stay hidden.
-- **Sneak** to break just one block.
+- **Sneak** for the game's own way, just this once: one block, raw drops, no right-click harvest (the same rule in every one of our mods).
 - **Your tool is safe**: a vein or a tree stops while the tool has one use left.
 
 ## Comforts from Skills
@@ -18,6 +18,8 @@ With [Skills](https://github.com/ameliiom/skills) 0.2 or later, the comforts are
 - **Wide Harvest** I/II: a right-click harvests a 3×3, then 5×5 square.
 - **Into The Bag**: what a vein, a tree or a harvest drops goes straight into your inventory.
 - **Auto-Smelt** (Mining, after Vein Miner III): mined ores drop their smelted result, as many as the ore gave (Fortune counts), with the furnace's experience. Sneak to mine as usual.
+- **Rotten Compost** (Farming): right-click a crop or sapling with rotten flesh and it grows a little (a crop one stage).
+- **Fallen Fruit** (Mining, after Leaf Blower): oaks near you now and then drop an apple on the grass.
 - **Self-Planting Saplings** (Farming): a sapling lying on grass or dirt for 5 seconds plants itself, one per 2 blocks.
 - **Wide Planting** I/II and **Whole Field**: seeds on farmland plant the empty farmland around, 3×3, 5×5, then the whole field; one seed each, from your inventory.
 - **Ranch** I/II/III (Farming, after Herder): feeding an animal feeds the adults of its kind within 3, 5, 7 blocks (one food each); shears shear the sheep around too, stopping before the shears break.

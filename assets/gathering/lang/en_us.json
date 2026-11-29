@@ -35,5 +35,9 @@
   "skills.perk.gathering.fishing": "A bite lands the catch in your inventory and brings the bobber back",
   "gathering.node.saplings": "Self-Planting Saplings",
   "skills.perk.gathering.saplings": "A sapling lying on grass or dirt for 5 seconds plants itself, one per 2 blocks",
-  "gathering.config.harvest": "Right-click harvest"
+  "gathering.config.harvest": "Right-click harvest",
+  "gathering.node.compost": "Rotten Compost",
+  "gathering.node.fruit": "Fallen Fruit",
+  "skills.perk.gathering.compost": "Right-click a crop or sapling with rotten flesh: it grows a little",
+  "skills.perk.gathering.fruit": "Oaks near you now and then drop an apple on the grass"
 }

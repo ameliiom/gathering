@@ -35,5 +35,9 @@
   "skills.perk.gathering.fishing": "أول ما تعض السمكة يجيك الصيد في الشنطة وترجع السنارة",
   "gathering.node.saplings": "شتلات تزرع نفسها",
   "skills.perk.gathering.saplings": "الشتلة اللي تطيح على عشب أو تراب 5 ثواني تزرع نفسها، وحدة كل بلوكين",
-  "gathering.config.harvest": "الحصاد بضغطة يمين"
+  "gathering.config.harvest": "الحصاد بضغطة يمين",
+  "gathering.node.compost": "سماد اللحم الفاسد",
+  "gathering.node.fruit": "فواكه طايحة",
+  "skills.perk.gathering.compost": "اضغط يمين على زرع أو شتلة باللحم الفاسد ويكبر شوي",
+  "skills.perk.gathering.fruit": "شجر البلوط حولك يطيّح تفاحة على العشب كل شوي"
 }

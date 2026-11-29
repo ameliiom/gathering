@@ -118,6 +118,7 @@ pub fn tick(host: &mut dyn ServerHost) {
     crate::ranch::tick(host);
     crate::fishing::tick(host);
     crate::saplings::tick(host);
+    crate::fruit::tick(host);
     if jobs(|j| j.is_empty()) {
         return;
     }
