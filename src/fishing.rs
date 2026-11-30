@@ -10,7 +10,6 @@ use mod_api::{EntityRef, EquipmentSlot, Hand, Host, PlayerFishEvent, PlayerRef, 
 #[allow(unused_imports)]
 use mod_api::prelude::*;
 use std::sync::Mutex;
-use std::sync::atomic::{AtomicU64, Ordering};
 
 const ROD: &str = "minecraft:fishing_rod";
 const LOOT: &str = "minecraft:gameplay/fishing";
@@ -20,7 +19,6 @@ const BOBBER_REACH: f64 = 40.0;
 const BITE: i32 = 1;
 
 static PENDING: Mutex<Vec<(u128, Hand)>> = Mutex::new(Vec::new());
-static SEED: AtomicU64 = AtomicU64::new(0x9e37_79b9_7f4a_7c15);
 
 fn pending() -> std::sync::MutexGuard<'static, Vec<(u128, Hand)>> {
     PENDING.lock().unwrap_or_else(|e| e.into_inner())
@@ -42,16 +40,6 @@ pub fn spares(left: Option<i64>) -> bool {
 /// The game's reel-in experience, 1 to 6, from a random draw.
 pub fn experience(draw: u64) -> u32 {
     (draw % 6) as u32 + 1
-}
-
-fn draw() -> u64 {
-    // xorshift64: experience only, no fairness needed beyond spread.
-    let mut x = SEED.load(Ordering::Relaxed);
-    x ^= x << 13;
-    x ^= x >> 7;
-    x ^= x << 17;
-    SEED.store(x, Ordering::Relaxed);
-    x
 }
 
 /// A player's rod event: a bite is taken for the comfort (true: cancel it).
@@ -119,7 +107,7 @@ fn land(host: &mut dyn ServerHost, uuid: u128, hand: Hand) {
     if fish && !p.award_stat(host, StatType::Custom, "minecraft:fish_caught", 1) {
         eprintln!("[gathering] could not award fish_caught");
     }
-    p.give_experience_points(host, experience(draw() ^ uuid as u64));
+    p.give_experience_points(host, experience(crate::kit::rand::draw() ^ uuid as u64));
     let slot = match hand {
         Hand::Main => EquipmentSlot::MainHand,
         Hand::Off => EquipmentSlot::OffHand,

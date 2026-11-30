@@ -19,16 +19,6 @@ const BELOW: i32 = 6;
 const LEAVES: [&str; 2] = ["minecraft:oak_leaves", "minecraft:dark_oak_leaves"];
 
 static TICKS: AtomicU64 = AtomicU64::new(0);
-static SEED: AtomicU64 = AtomicU64::new(0x2545_f491_4f6c_dd1d);
-
-fn draw() -> u64 {
-    let mut x = SEED.load(Ordering::Relaxed);
-    x ^= x << 13;
-    x ^= x >> 7;
-    x ^= x << 17;
-    SEED.store(x, Ordering::Relaxed);
-    x
-}
 
 /// What one block of a column is, for where an apple lands.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -61,7 +51,7 @@ pub fn tick(host: &mut dyn ServerHost) {
     }
     for p in host.players().server_players() {
         let read: &dyn Host = host;
-        if !crate::server::comforts(read, p).fruit || !draw().is_multiple_of(CHANCE) {
+        if !crate::server::comforts(read, p).fruit || !crate::kit::rand::draw().is_multiple_of(CHANCE) {
             continue;
         }
         if let Some((level, at)) = find(read, p)
@@ -96,8 +86,8 @@ fn find(host: &dyn Host, p: PlayerRef) -> Option<(LevelRef, [i32; 3])> {
     };
     let span = (2 * REACH + 1) as u64;
     (0..SPOTS).find_map(|_| {
-        let x = feet[0] - REACH + (draw() % span) as i32;
-        let z = feet[2] - REACH + (draw() % span) as i32;
+        let x = feet[0] - REACH + (crate::kit::rand::draw() % span) as i32;
+        let z = feet[2] - REACH + (crate::kit::rand::draw() % span) as i32;
         let y = landing(feet[1] + ABOVE, feet[1] - BELOW, |y| cell(x, y, z))?;
         Some((level, [x, y, z]))
     })
